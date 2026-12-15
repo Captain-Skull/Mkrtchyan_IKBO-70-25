@@ -4,6 +4,7 @@ import argparse
 from pathlib import Path
 import re
 
+from .codec import encode
 from .isa import Instruction
 
 LINE = re.compile(
@@ -37,17 +38,25 @@ def parse_program(source):
 
 
 def main():
-    """Прочитать текстовую программу и показать поля команд."""
+    """Прочитать текстовую программу и записать машинный код."""
     parser = argparse.ArgumentParser(description="Ассемблер УВМ")
     parser.add_argument("-i", "--input", required=True, type=Path)
     parser.add_argument("-o", "--output", required=True, type=Path)
-    parser.add_argument("--test", action="store_true")
+    parser.add_argument("--test", action="store_true", help="показать байты")
+    parser.add_argument("--fields", action="store_true", help="показать A/B/C")
     args = parser.parse_args()
     try:
         commands = parse_program(args.input.read_text(encoding="utf-8-sig"))
+        words = [encode(command) for command in commands]
+        binary = b"".join(words)
+        args.output.write_bytes(binary)
     except (OSError, ValueError) as error:
         parser.exit(1, f"Ошибка: {error}\n")
+    print(f"Размер двоичного файла: {len(binary)} байт")
     if args.test:
+        for word in words:
+            print(", ".join(f"0x{byte:02X}" for byte in word))
+    if args.fields:
         for command in commands:
             print(command.fields())
 

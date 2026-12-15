@@ -28,3 +28,14 @@ class AssemblerTests(unittest.TestCase):
             with self.subTest(line=line):
                 with self.assertRaisesRegex(ValueError, "Строка 2"):
                     parse_program("; комментарий\n" + line)
+
+    def test_reference_bytes(self):
+        from uvm13.codec import encode
+
+        commands = parse_program(SPEC.read_text(encoding="utf-8"))
+        self.assertEqual([encode(command).hex(" ") for command in commands], [
+            "b9 0f 00 00 00",
+            "46 7a 01 00 00",
+            "5d 31 00 00 00",
+            "ec 6d",
+        ])
