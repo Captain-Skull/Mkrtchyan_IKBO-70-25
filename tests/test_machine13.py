@@ -26,7 +26,8 @@ class MachineTests(unittest.TestCase):
 
     def test_copy_and_dump(self):
         machine = run_example("copy")
-        self.assertEqual([machine.cell(i) for i in range(1000, 1003)], [3, 5, 8])
+        source = [machine.cell(i) for i in range(1000, 1003)]
+        self.assertEqual(source, [3, 5, 8])
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "copy.xml"
             dump_memory(machine, 1009, 1012, path)
