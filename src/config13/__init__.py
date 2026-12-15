@@ -65,5 +65,6 @@ def translate(source):
     except UnexpectedInput as error:
         position = f"{error.line}:{error.column}"
         context = error.get_context(source).rstrip()
-        raise ConfigError(f"{position}: ошибка синтаксиса\n{context}") from error
+        message = f"{position}: ошибка синтаксиса\n{context}"
+        raise ConfigError(message) from error
     return dumps(document(syntax))

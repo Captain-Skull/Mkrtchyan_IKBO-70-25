@@ -1,5 +1,5 @@
 start: declaration* value?
-declaration: "var" NAME "=" value ";"
+declaration: _VAR NAME "=" value ";"
 ?value: NUMBER -> number
       | array
       | mapping
@@ -8,6 +8,7 @@ array: "[" value* "]"
 mapping: "{" entry* "}"
 entry: NAME ":" value ";"
 
+_VAR: /var\b/
 NAME: /[a-zA-Z][a-zA-Z0-9]*/
 NUMBER: /\d+\.\d*/
 LINE_COMMENT: /'[^\r\n]*/

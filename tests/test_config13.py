@@ -19,7 +19,8 @@ class ConfigTests(unittest.TestCase):
 
         self.assertEqual(read("weather")["interval"], 15.0)
         self.assertEqual(read("game")["world"]["spawn"], [128.0, 64.0])
-        self.assertEqual(read("network")["services"][0]["limits"]["attempts"], 4)
+        service = read("network")["services"][0]
+        self.assertEqual(service["limits"]["attempts"], 4)
 
     def test_nested_values_and_comments(self):
         source = """' строка
@@ -35,7 +36,7 @@ class ConfigTests(unittest.TestCase):
 
     def test_errors_include_position(self):
         for source in (
-            "1", "[-2.]", "[1., 2.]", "{ x : 1. }", "{ 1x : 0.; }",
+            "1", "varx = 1.; {}", "[-2.]", "[1., 2.]", "{ x : 1. }", "{ 1x : 0.; }",
             "=begin\nбез конца", "{x: 1.; x: 2.;}", ".(unknown).",
             "var x = 1.; var x = 2.; {}", "var x = .(y).; var y = 1.;",
         ):
