@@ -1,5 +1,7 @@
 """Исполнение команд УВМ с общей памятью кода и данных."""
 
+from math import sqrt
+
 from .codec import decode
 from .isa import ADDRESS_LIMIT, BYTE_BITS, REGISTER_COUNT
 
@@ -20,6 +22,7 @@ class Machine:
             "load": self.load,
             "read": self.read,
             "write": self.write,
+            "sqrt": self.square_root,
         }
 
     def cell(self, address):
@@ -47,6 +50,15 @@ class Machine:
         """Записать значение регистра в память."""
         self.memory[operand] = self.registers[register]
 
+    def square_root(self, register, operand):
+        """Прочитать операнд по адресу из регистра и вычислить корень."""
+        address = self.registers[operand]
+        if isinstance(address, float) and address.is_integer():
+            address = int(address)
+        if not isinstance(address, int):
+            raise ValueError(f"Дробный адрес памяти: {address}")
+        self.registers[register] = sqrt(self.cell(address))
+
     def run(self):
         """Считать, декодировать и выполнить каждую команду по порядку."""
         offset = 0
@@ -54,6 +66,4 @@ class Machine:
             command, offset = decode(
                 self.fetch_byte, offset, self.program_size
             )
-            if command.name not in self.actions:
-                raise ValueError(f"Команда ещё не реализована: {command.name}")
             self.actions[command.name](command.register, command.operand)

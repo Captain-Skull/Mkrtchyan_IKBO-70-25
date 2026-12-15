@@ -48,3 +48,16 @@ class MachineTests(unittest.TestCase):
             with self.subTest(binary=binary):
                 with self.assertRaises(ValueError):
                     Machine(binary).run()
+
+    def test_sqrt_loads_indirect_operand(self):
+        machine = run_example("sqrt")
+        self.assertEqual(machine.cell(1000), 2)
+        self.assertAlmostEqual(machine.cell(1001), 1.4142135623730951)
+        self.assertEqual(machine.registers[2], 1000)
+
+    def test_sqrt_rejects_fractional_address(self):
+        source = (EXAMPLES / "sqrt.asm").read_text(encoding="utf-8")
+        source += "\nsqrt r4, r3\n"
+        binary = b"".join(map(encode, parse_program(source)))
+        with self.assertRaisesRegex(ValueError, "Дробный адрес"):
+            Machine(binary).run()
