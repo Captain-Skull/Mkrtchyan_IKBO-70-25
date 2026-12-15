@@ -1,0 +1,18 @@
+start: declaration* value?
+declaration: "var" NAME "=" value ";"
+?value: NUMBER -> number
+      | array
+      | mapping
+      | ".(" NAME ")." -> reference
+array: "[" value* "]"
+mapping: "{" entry* "}"
+entry: NAME ":" value ";"
+
+NAME: /[a-zA-Z][a-zA-Z0-9]*/
+NUMBER: /\d+\.\d*/
+LINE_COMMENT: /'[^\r\n]*/
+BLOCK_COMMENT: /=begin\b[\s\S]*?=end\b/
+%import common.WS
+%ignore WS
+%ignore LINE_COMMENT
+%ignore BLOCK_COMMENT
