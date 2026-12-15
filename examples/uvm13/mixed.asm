@@ -1,0 +1,39 @@
+; Исходный вектор: [2, 3, 5, 7, 10, 64, 81]
+; Адреса: 1000–1006.
+load r0, 2
+write r0, 1000
+load r0, 3
+write r0, 1001
+load r0, 5
+write r0, 1002
+load r0, 7
+write r0, 1003
+load r0, 10
+write r0, 1004
+load r0, 64
+write r0, 1005
+load r0, 81
+write r0, 1006
+
+; Вычисление с записью в исходные ячейки.
+load r1, 1000
+sqrt r2, r1
+write r2, 1000
+load r1, 1001
+sqrt r2, r1
+write r2, 1001
+load r1, 1002
+sqrt r2, r1
+write r2, 1002
+load r1, 1003
+sqrt r2, r1
+write r2, 1003
+load r1, 1004
+sqrt r2, r1
+write r2, 1004
+load r1, 1005
+sqrt r2, r1
+write r2, 1005
+load r1, 1006
+sqrt r2, r1
+write r2, 1006

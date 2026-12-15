@@ -61,3 +61,16 @@ class MachineTests(unittest.TestCase):
         binary = b"".join(map(encode, parse_program(source)))
         with self.assertRaisesRegex(ValueError, "Дробный адрес"):
             Machine(binary).run()
+
+    def test_three_vectors_are_updated_in_place(self):
+        for name, expected in {
+            "squares": [0, 1, 2, 3, 4, 5, 6],
+            "mixed": [1.414214, 1.732051, 2.236068, 2.645751,
+                      3.162278, 8, 9],
+            "large": [10, 12, 16, 32, 64, 256, 4095.999878],
+        }.items():
+            with self.subTest(name=name):
+                machine = run_example(name)
+                for address, result in enumerate(expected, 1000):
+                    self.assertAlmostEqual(machine.cell(address), result,
+                                           places=5)
