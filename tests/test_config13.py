@@ -36,7 +36,8 @@ class ConfigTests(unittest.TestCase):
 
     def test_errors_include_position(self):
         for source in (
-            "1", "varx = 1.; {}", "[-2.]", "[1., 2.]", "{ x : 1. }", "{ 1x : 0.; }",
+            "1", "varx = 1.; {}", "[-2.]", "[1., 2.]",
+            "{ x : 1. }", "{ 1x : 0.; }",
             "=begin\nбез конца", "{x: 1.; x: 2.;}", ".(unknown).",
             "var x = 1.; var x = 2.; {}", "var x = .(y).; var y = 1.;",
         ):

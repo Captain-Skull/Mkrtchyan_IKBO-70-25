@@ -22,18 +22,28 @@ class Terminal:
         self.output.pack(fill=tk.BOTH, expand=True)
         row = tk.Frame(root)
         row.pack(fill=tk.X, padx=10, pady=10)
-        self.prompt = tk.Label(row, text=self.shell.prompt, font=("Courier", 12))
+        self.prompt = tk.Label(
+            row, text=self.shell.prompt, font=("Courier", 12)
+        )
         self.prompt.pack(side=tk.LEFT)
         self.entry = tk.Entry(row, font=("Courier", 13))
         self.entry.pack(side=tk.LEFT, fill=tk.X, expand=True)
         self.entry.bind("<Return>", self.submit)
         self.write("Эмулятор оболочки. Для завершения введите exit.\n")
         self.write(f"[config] VFS: {config.vfs.resolve()}\n")
-        self.write(f"[config] Стартовый скрипт: {config.script.resolve() if config.script else 'не задан'}\n")
+        script_path = config.script.resolve() if config.script else "не задан"
+        self.write(f"[config] Стартовый скрипт: {script_path}\n")
+        self.prepare_session(config)
+
+    def prepare_session(self, config):
+        """Загрузить VFS и запланировать запуск стартового сценария."""
         try:
             self.shell.vfs = VFS.load(config.vfs)
         except VFSError as exc:
-            self.write(f"Ошибка загрузки VFS: {exc}\nИсправьте CSV или путь и перезапустите программу.\n")
+            self.write(
+                f"Ошибка загрузки VFS: {exc}\n"
+                "Исправьте CSV или путь и перезапустите программу.\n"
+            )
             self.entry.configure(state=tk.DISABLED)
             return
         self.write(f"VFS загружена: {len(self.shell.vfs.nodes)} узлов.\n")
@@ -41,7 +51,7 @@ class Terminal:
         if config.script:
             self.entry.configure(state=tk.DISABLED)
             self.events = iter(script_events(self.shell, config.script))
-            root.after(100, self.script_step)
+            self.root.after(100, self.script_step)
 
     def script_step(self):
         try:
