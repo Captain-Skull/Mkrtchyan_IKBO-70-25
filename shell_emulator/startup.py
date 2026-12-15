@@ -9,7 +9,8 @@ def script_events(shell: Shell, path: Path):
     try:
         lines = path.read_text(encoding="utf-8-sig").splitlines()
     except (OSError, UnicodeError) as exc:
-        yield "", Result(f"Ошибка: не удалось прочитать стартовый скрипт {path}: {exc}\n", error=True)
+        message = f"Ошибка: не удалось прочитать стартовый скрипт {path}"
+        yield "", Result(f"{message}: {exc}\n", error=True)
         return
     for number, line in enumerate(lines, start=1):
         if not line.strip():
