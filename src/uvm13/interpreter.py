@@ -21,7 +21,8 @@ def dump_memory(machine, start, end, target):
         node = ElementTree.SubElement(root, "cell", address=str(address))
         node.text = str(machine.cell(address))
     ElementTree.indent(root)
-    ElementTree.ElementTree(root).write(target, encoding="utf-8", xml_declaration=True)
+    tree = ElementTree.ElementTree(root)
+    tree.write(target, encoding="utf-8", xml_declaration=True)
 
 
 def main():
