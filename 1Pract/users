@@ -1,0 +1,4 @@
+#!/bin/bash
+set -eu
+awk -F: '$0 !~ /^#/ && NF >= 2 { print $1 }' "${1:-/etc/passwd}" |
+  LC_ALL=C sort

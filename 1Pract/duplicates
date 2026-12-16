@@ -1,13 +1,41 @@
 #!/bin/bash
 
 if [[ $# -ne 1 ]]; then
-echo "Use: $0 dir" >&2
-exit 1
+  echo "Use: $0 dir" >&2
+  exit 1
 fi
 
 if [[ ! -d "$1" ]]; then
-echo "$0: $1: not a directory" >&2
-exit 1
+  echo "$0: $1: not a directory" >&2
+  exit 1
 fi
 
-find "$1" -type f -print0 | xargs -0 md5sum | sort | uniq -w 32 -D | cut -c 35-
+exec python3 - "$1" <<'PY'
+"""Find regular files with matching content in a directory tree."""
+
+import hashlib
+from pathlib import Path
+import sys
+
+
+def find_duplicates(root):
+    """Group regular files by size and SHA-256 digest."""
+    groups = {}
+    for path in sorted(root.rglob("*")):
+        if path.is_symlink() or not path.is_file():
+            continue
+        with path.open("rb") as stream:
+            digest = hashlib.file_digest(stream, "sha256").digest()
+        key = (path.stat().st_size, digest)
+        groups.setdefault(key, []).append(path)
+    return groups.values()
+
+
+try:
+    for group in find_duplicates(Path(sys.argv[1])):
+        if len(group) > 1:
+            for path in group:
+                print(path)
+except OSError as error:
+    sys.exit(str(error))
+PY

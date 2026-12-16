@@ -2,7 +2,7 @@
 
 import argparse
 from pathlib import Path
-import xml.etree.ElementTree as xml
+from xml.etree import ElementTree
 
 from .isa import ADDRESS_LIMIT
 from .machine import Machine
@@ -16,12 +16,12 @@ def dump_memory(machine, start, end, target):
         raise ValueError("Неверные границы дампа памяти")
     if end - start + 1 > MAX_DUMP_CELLS:
         raise ValueError(f"Диапазон превышает {MAX_DUMP_CELLS} ячеек")
-    root = xml.Element("memory", start=str(start), end=str(end))
+    root = ElementTree.Element("memory", start=str(start), end=str(end))
     for address in range(start, end + 1):
-        node = xml.SubElement(root, "cell", address=str(address))
+        node = ElementTree.SubElement(root, "cell", address=str(address))
         node.text = str(machine.cell(address))
-    xml.indent(root)
-    xml.ElementTree(root).write(target, encoding="utf-8", xml_declaration=True)
+    ElementTree.indent(root)
+    ElementTree.ElementTree(root).write(target, encoding="utf-8", xml_declaration=True)
 
 
 def main():

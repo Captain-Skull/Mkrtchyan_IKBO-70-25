@@ -3,7 +3,7 @@
 from pathlib import Path
 import tempfile
 import unittest
-import xml.etree.ElementTree as xml
+from xml.etree import ElementTree
 
 from uvm13.assembler import parse_program
 from uvm13.codec import encode
@@ -31,7 +31,7 @@ class MachineTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "copy.xml"
             dump_memory(machine, 1009, 1012, path)
-            cells = xml.parse(path).findall("cell")
+            cells = ElementTree.parse(path).findall("cell")
         self.assertEqual([cell.get("address") for cell in cells],
                          ["1009", "1010", "1011", "1012"])
         self.assertEqual([cell.text for cell in cells], ["0", "3", "5", "8"])

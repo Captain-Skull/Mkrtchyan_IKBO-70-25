@@ -8,11 +8,11 @@
 | 1. Неизвестная команда и неверные аргументы | `Shell.execute`, примеры `unknown`, `cd a b`, `exit extra`. |
 | 1. Заглушки ls, cd | Коммит `66aac2b`; в итоговой версии заменены настоящей логикой на этапе 4. |
 | 1. exit | `Result(exit=True)` и `root.destroy()`. |
-| 1. Интерактивная демонстрация всей функциональности | Сценарий в README версии этапа 1; итоговый ручной сценарий в `DEFENSE.md`, раздел 11. |
+| 1. Интерактивная демонстрация | Ручной сценарий в `DEFENSE.md`, раздел 11. |
 | 1. Стандартный коммит | `66aac2b feat(shell): implement stage 1 GUI REPL and command stubs`. |
 | 2. Путь VFS и стартового скрипта через CLI | `config.py`: `--vfs`, `--script`; справка `--help`. |
 | 2. Отладочный вывод параметров | Начало истории окна: `[config] VFS`, `[config] Стартовый скрипт`. |
-| 2. Последовательный скрипт, ввод и вывод, продолжение после ошибки | `startup.py`, `script_events`; `Terminal.script_step`. |
+| 2. Последовательный запуск и обработка ошибок | `script_events` и `Terminal.script_step`. |
 | 2. Сообщение об ошибке скрипта | Путь и номер ошибочной строки; отдельная ошибка чтения файла. |
 | 2. Несколько скриптов реальной ОС | `scripts/test_config.sh`, `scripts/test_errors.sh`. |
 | 2. Стандартный коммит | `e0c1cd7 feat(shell): add stage 2 CLI configuration and startup scripts`. |
@@ -20,8 +20,8 @@
 | 3. CSV, двоичные данные, вложенность | `vfs.py`; заголовок `path,type,content`, base64 и абсолютные пути. |
 | 3. Ошибки загрузки | `VFS.load` и обработчик `VFSError` в GUI; отсутствующий и неверный CSV в `test_errors.sh`. |
 | 3. vfs-save | `Shell.execute` → `VFS.save`; сохранение в исходном формате. |
-| 3. Минимальная VFS, несколько файлов, ≥3 уровней каталогов | `minimal.csv`, `files.csv`, `demo.csv`; `test_vfs.sh` и `test_config.sh`/`test_errors.sh` для других вариантов запуска. |
-| 3. Стартовый скрипт всех команд этапов 1–3 | `examples/startup/stage3.txt`; успешный выход отдельно в `exit.txt`, чтобы остальные результаты оставались видимыми. |
+| 3. Три объёма VFS и вложенность | `minimal.csv`, `files.csv`, `demo.csv`; запуск `test_vfs.sh`. |
+| 3. Общий стартовый скрипт | `examples/startup/stage3.txt`; успешный выход отдельно в `exit.txt`. |
 | 3. Стандартный коммит | `00bcb47 feat(vfs): implement stage 3 in-memory CSV filesystem and saving`. |
 | 4. Логика ls и cd | `shell.py` и `VFS.resolve`, `VFS.list_directory`. |
 | 4. rev, echo, clear | Соответствующие ветки в `Shell.execute`. |

@@ -1,0 +1,5 @@
+#!/bin/bash
+set -eu
+awk '$1 !~ /^#/ && $2 ~ /^[0-9]+$/ { print $2, $1 }' "${1:-/etc/protocols}" |
+  LC_ALL=C sort -k1,1nr -k2,2 |
+  head -n 5

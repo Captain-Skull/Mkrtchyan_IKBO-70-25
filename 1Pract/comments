@@ -22,7 +22,7 @@ esac
 
 first_line=$(head -n 1 "$1")
 
-if [[ "first_line" =~ $re && "$first_line" != '#!'* ]];then
+if [[ "$first_line" =~ $re && "$first_line" != '#!'* ]]; then
   echo "$1: комментарий есть"
 else
   echo "$1: комментария нет"
